@@ -277,7 +277,10 @@ local function register_events()
 		then
 			local state = states[player:get_player_name()]
 			if state then
-				state.dirty = true
+				-- Equip/unequip must update the HUD immediately instead of
+				-- waiting for the next poll or globalstep.
+				state.dirty = false
+				refresh(player, state)
 			end
 		end
 	end)

@@ -24,8 +24,9 @@ generic 3D Armor compatibility layer.
   stays visible. Other pieces keep their normal appearance.
 - Independent state for every player: HUD element IDs, durability and blink
   phase are all per player.
-- Event-driven refresh on armor inventory changes, with a 0.5 s polling
-  fallback for durability loss that happens without inventory interaction.
+- Immediate refresh when armor or offhand items are equipped or removed, with
+  a 0.5 s polling fallback for durability loss that happens without inventory
+  interaction.
 - HUD updates are diffed; `hud_change` is only called when a displayed value
   has actually changed.
 
@@ -122,7 +123,8 @@ the item instead of sitting below it. `src/player.lua`
 owns all per-player state and lifecycle handling:
 
 - join: create state and refresh;
-- armor inventory action: mark dirty and refresh on the next server step;
+- armor or offhand inventory action: refresh immediately, so equipping and
+  taking off armor never waits for the poll;
 - global step: poll every 0.5 s, blink critical icons;
 - leave: remove all elements and drop the state;
 - death: clear the HUD immediately and refresh after death drops;

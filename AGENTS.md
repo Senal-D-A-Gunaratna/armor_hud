@@ -80,7 +80,8 @@ Dependencies (`mod.conf`): `mcl_armor`, `mcl_util`, `mcl_enchanting`,
 - There is no reliable Mineclonia armor-change callback: use
   `core.register_on_player_inventory_action` + a 0.5 s durability poll. Never
   monkey-patch Mineclonia functions.
-- Lifecycle: join creates state and refreshes; inventory action marks dirty;
+- Lifecycle: join creates state and refreshes; an armor/offhand inventory
+  action refreshes immediately (equip/unequip never waits for the poll);
   globalstep polls/blinks; leave clears HUD and state; death clears HUD and
   schedules refresh; respawn refreshes again. States are keyed by player name
   and fully independent.

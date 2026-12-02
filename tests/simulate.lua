@@ -309,6 +309,16 @@ assert_eq(count_hud(p), 0, "no HUD without armor")
 assert_eq(#p.hud_adds, 0, "no elements added without armor")
 print("ok join with no armor")
 
+-- Equip and unequip refresh in the inventory callback, without a globalstep.
+equip(p, "head", "test:helmet_iron", 0)
+assert_eq(count_hud(p), 4, "equip refreshes immediately")
+local instant_cell
+for _, e in pairs(p.hud) do if e.z_index == 9 then instant_cell = e end end
+assert_true(near(instant_cell.offset.x, -516), "equip updates layout immediately")
+unequip(p, "head")
+assert_eq(count_hud(p), 0, "unequip refreshes immediately")
+print("ok immediate equip/unequip refresh")
+
 -- One piece.
 equip(p, "head", "test:helmet_iron", 0)
 advance(0.02)
@@ -417,7 +427,7 @@ print("ok durability and wear-bar gradient")
 -- Critical blink.
 equip(p, "head", "test:helmet_diamond", 0)
 set_wear(p, "torso", 59000)
-advance(0.02)
+advance(0.6)
 assert_eq(icons(p)[2].e.text, "mcl_armor_inv_chestplate_iron.png^[resize:128x128", "critical visible initially")
 advance(0.21)
 assert_eq(icons(p)[1].e.text, "mcl_armor_inv_helmet_diamond.png^[resize:128x128", "non-critical unaffected")
