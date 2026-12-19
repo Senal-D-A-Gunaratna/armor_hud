@@ -12,7 +12,7 @@ local states = {}
 -- center is 19 px below the cell center (slot offset -32, bar offset -13). The
 -- armor HUD mirrors that layout on the left, beside the offhand slot.
 local LEFT_CELL_PX = 60
-local LEFT_SLOT_X = -550
+local LEFT_SLOT_X = -630
 local ARMOR_HUD_BOTTOM_GAP = 0
 local LEFT_SLOT_GAP = 4
 local LEFT_SHIFT_X = LEFT_CELL_PX + LEFT_SLOT_GAP
@@ -64,9 +64,15 @@ local function has_offhand(player)
 end
 
 local function current_signature(player)
-	return armor.signature(player) .. "|" .. settings.icon_scale .. "," ..
-		settings.icon_spacing .. "," .. settings.blink_interval .. "," ..
-		settings.critical_threshold
+	return armor.signature(player)
+		.. "|"
+		.. settings.icon_scale
+		.. ","
+		.. settings.icon_spacing
+		.. ","
+		.. settings.blink_interval
+		.. ","
+		.. settings.critical_threshold
 end
 
 local function layout(offhand_visible)

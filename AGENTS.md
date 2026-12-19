@@ -123,7 +123,7 @@ Layout uses
 overlays the lower part of the item, as in `mcl_offhand`.
 The HUD is fixed on the left: the group left edge is
 `LEFT_SLOT_X + LEFT_CELL_PX/2 + LEFT_SLOT_GAP` from screen center while the
-offhand HUD is hidden (currently `-516`), and shifts left by
+offhand HUD is hidden (currently `-596`), and shifts left by
 `LEFT_CELL_PX + LEFT_SLOT_GAP = 64` px when an offhand item is present.
 Edit `README.md` if this table changes.
 
@@ -141,7 +141,7 @@ Edit `README.md` if this table changes.
   the returned config table after `load_mod()` (e.g. `cfg.critical_threshold =
   25`), because `player.lua` holds the same table reference.
 - Test pitfalls: the HUD is fixed on the left, with the first cell at
-  x=-516 from screen center (or -580 while an offhand item is present) and cell
+  x=-596 from screen center (or -660 while an offhand item is present) and cell
   bottom y=0 (cell center y=-20); the default cell is 40 px with a 32 px item and a 27x2 bar;
   cell texture is `mcl_offhand_slot.png^[resize:128x128`, item textures get the
   same suffix, HUD scales are 0.3125/0.25; a one-piece HUD has 4 elements; the cell uses z=9 and the
