@@ -27,7 +27,8 @@ Dependencies (`mod.conf`): `mcl_armor`, `mcl_util`, `mcl_enchanting`,
   layout value), validation and clamping.
 - `src/armor.lua`: reads inventory list `armor` in `head, torso, legs, feet`
   order using `mcl_armor.elements[slot].index` (2,3,4,5); resolves aliases,
-  item definitions and per-stack textures.
+  item definitions and per-stack textures. Also exposes a cheap `signature()`
+  for per-step change detection.
 - `src/durability.lua`: durability math from wear and `mcl_armor_uses`.
 - `src/hud.lua`: image HUD elements (cell background, item, bar bg/fill), diffed
   updates, visibility toggles.
@@ -80,12 +81,15 @@ Dependencies (`mod.conf`): `mcl_armor`, `mcl_util`, `mcl_enchanting`,
 - There is no reliable Mineclonia armor-change callback for all equip paths
   (right-click equip uses `mcl_armor.equip()` which sets inventory directly).
   Use `core.register_on_player_inventory_action` for immediate inventory UI
-  moves and refresh on every globalstep for right-click equip / durability
-  loss. Never monkey-patch Mineclonia functions.
+  moves. For right-click equip / durability loss, poll a cheap
+  `armor.signature()` plus the settings fields on every globalstep (still
+  instant) and only run the full refresh when it changes. Never monkey-patch
+  Mineclonia functions.
 - Lifecycle: join creates state and refreshes; armor/offhand inventory actions
-  refresh immediately; globalstep refreshes and blinks every step; leave clears
-  HUD and state; death clears HUD and schedules refresh; respawn refreshes
-  again. States are keyed by player name and fully independent.
+  refresh immediately; globalstep polls for changes every step and blinks every
+  step; leave clears HUD and state; death clears HUD and schedules refresh;
+  respawn refreshes again. States are keyed by player name and fully
+  independent.
 
 ## Configuration
 
@@ -130,9 +134,10 @@ Edit `README.md` if this table changes.
   `ALL SIMULATED TESTS PASSED`. The harness derives MODPATH via
   `debug.getinfo`, stubs `core`/`mcl_armor`/`mcl_util`/`mcl_enchanting`, and
   checks HUD calls, texture/alias/enchant cases, durability polling, colors,
-  blink with bar still visible, per-player isolation, diffing, lifecycle,
-  the fixed left layout, the offhand-visibility shift and the configurable
-  critical threshold. To test a different critical threshold at runtime, mutate
+  blink with bar still visible, per-player isolation, diffing (including zero
+  full armor rebuilds during a stable period), lifecycle, the fixed left
+  layout, the offhand-visibility shift and the configurable critical threshold.
+  To test a different critical threshold at runtime, mutate
   the returned config table after `load_mod()` (e.g. `cfg.critical_threshold =
   25`), because `player.lua` holds the same table reference.
 - Test pitfalls: the HUD is fixed on the left, with the first cell at

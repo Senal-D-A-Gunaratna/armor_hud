@@ -89,4 +89,40 @@ function M.read(player)
 	return pieces
 end
 
+---Cheap signature of everything the HUD depends on. Polling this every step
+---detects equips, unequips, wear and offhand visibility immediately without
+---rebuilding item data and diffing HUD elements on every tick.
+function M.signature(player)
+	local inv = player:get_inventory()
+	if not inv then
+		return ""
+	end
+
+	local parts = {}
+	for _, slot in ipairs(M.slot_order) do
+		local element = mcl_armor.elements[slot]
+		if element then
+			local stack = inv:get_stack("armor", element.index)
+			if stack:is_empty() then
+				parts[#parts + 1] = slot .. ":0"
+			else
+				local meta = stack:get_meta()
+				parts[#parts + 1] = table.concat({
+					slot,
+					stack:get_name(),
+					stack:get_wear(),
+					meta:get_string("inventory_image"),
+					meta:get_string("inventory_overlay"),
+				}, "|")
+			end
+		end
+	end
+
+	local offhand_name = inv:get_stack("offhand", 1):get_name()
+	parts[#parts + 1] = "off:" .. offhand_name .. ":" ..
+		(core.registered_items[offhand_name] and "1" or "0")
+
+	return table.concat(parts, ";")
+end
+
 return M

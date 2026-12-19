@@ -63,6 +63,12 @@ local function has_offhand(player)
 	return name ~= "" and core.registered_items[name] ~= nil
 end
 
+local function current_signature(player)
+	return armor.signature(player) .. "|" .. settings.icon_scale .. "," ..
+		settings.icon_spacing .. "," .. settings.blink_interval .. "," ..
+		settings.critical_threshold
+end
+
 local function layout(offhand_visible)
 	local icon_px = 16 * settings.icon_scale
 	-- mcl_offhand draws a 48 px item in a 60 px cell; keep that proportion.
@@ -113,7 +119,7 @@ local function update_blink(player, state, now)
 	end
 end
 
-local function refresh(player, state)
+local function refresh(player, state, sig)
 	local now = core.get_gametime()
 	local pieces = armor.read(player)
 	local l = layout(has_offhand(player))
@@ -198,6 +204,9 @@ local function refresh(player, state)
 		state.blink_on = true
 		state.last_blink = now
 	end
+
+	state.signature = sig or current_signature(player)
+	state.dirty = false
 end
 
 local function schedule_refresh(player)
@@ -222,8 +231,10 @@ local function on_globalstep(dtime)
 		if not player or not player:is_player() then
 			states[name] = nil
 		else
-			state.dirty = false
-			refresh(player, state)
+			local sig = current_signature(player)
+			if state.dirty or sig ~= state.signature then
+				refresh(player, state, sig)
+			end
 			update_blink(player, state, now)
 		end
 	end

@@ -9,6 +9,7 @@ local root = script:match("^(.*)/tests/[^/]+$")
 local MODPATH = (root and root ~= "") and root or "."
 
 local clock = 0
+local durability_calls = 0
 local next_hud_id = 1
 local after_jobs = {}
 local callbacks = {}
@@ -129,6 +130,7 @@ mcl_armor = {
 
 mcl_util = {}
 function mcl_util.calculate_durability(stack)
+	durability_calls = durability_calls + 1
 	return core.get_item_group(stack:get_name(), "mcl_armor_uses")
 end
 
@@ -528,10 +530,13 @@ print("ok third-party and special appearances")
 unequip(r, "head")
 equip(r, "torso", "test:chest_iron", 0)
 advance(0.02)
+advance(2.0, 20)
 reset_calls(r)
+durability_calls = 0
 advance(2.0, 20)
 assert_eq(#r.hud_adds, 0, "stable HUD not recreated")
 assert_eq(#r.change_calls, 0, "stable HUD emits no changes")
+assert_eq(durability_calls, 0, "stable HUD skips full armor rebuild on every step")
 print("ok change diffing")
 
 -- Death, respawn and disconnect.
