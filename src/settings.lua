@@ -2,7 +2,6 @@ local M = {}
 
 local VALUES = {
 	icon_spacing = 4,
-	poll_interval = 0.5,
 }
 
 local DEFAULTS = {

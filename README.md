@@ -24,9 +24,8 @@ generic 3D Armor compatibility layer.
   stays visible. Other pieces keep their normal appearance.
 - Independent state for every player: HUD element IDs, durability and blink
   phase are all per player.
-- Immediate refresh when armor or offhand items are equipped or removed, with
-  a 0.5 s polling fallback for durability loss that happens without inventory
-  interaction.
+- Refreshes every server step, so inventory moves, right-click equip, offhand
+  changes and durability loss all update promptly.
 - HUD updates are diffed; `hud_change` is only called when a displayed value
   has actually changed.
 
@@ -84,7 +83,6 @@ of `src/settings.lua` to change them:
 | Value | Default | Description |
 |---|---:|---|
 | `icon_spacing` | `4` | Pixels between adjacent icons. |
-| `poll_interval` | `0.5` | Seconds between durability polls. |
 
 Validation rules:
 

@@ -24,14 +24,14 @@ Dependencies (`mod.conf`): `mcl_armor`, `mcl_util`, `mcl_enchanting`,
 - `init.lua`: checks `mcl_armor.elements`, loads `src/*.lua` with `dofile`, calls
   `player.start(settings, armor, hud)`.
 - `src/settings.lua`: three user settings + `VALUES` table (source-defined
-  layout/poll values), validation and clamping.
+  layout value), validation and clamping.
 - `src/armor.lua`: reads inventory list `armor` in `head, torso, legs, feet`
   order using `mcl_armor.elements[slot].index` (2,3,4,5); resolves aliases,
   item definitions and per-stack textures.
 - `src/durability.lua`: durability math from wear and `mcl_armor_uses`.
 - `src/hud.lua`: image HUD elements (cell background, item, bar bg/fill), diffed
   updates, visibility toggles.
-- `src/player.lua`: per-player state, layout, blink, lifecycle, polling.
+- `src/player.lua`: per-player state, layout, blink, lifecycle, refresh.
 - `tests/simulate.lua`: standalone LuaJIT simulation harness.
 - `README.md`, `settingtypes.txt`, `mod.conf`: user-facing docs/metadata.
 - `armor_hud.zip` (in parent `mods/` dir): release archive, rebuild after
@@ -77,14 +77,15 @@ Dependencies (`mod.conf`): `mcl_armor`, `mcl_util`, `mcl_enchanting`,
   `percent <= critical_threshold`; time between visibility *flips* is
   `blink_interval` ms (full cycle = 2x). Only the icon is hidden; both bar
   elements stay visible. The phase resets when a piece first becomes critical.
-- There is no reliable Mineclonia armor-change callback: use
-  `core.register_on_player_inventory_action` + a 0.5 s durability poll. Never
-  monkey-patch Mineclonia functions.
-- Lifecycle: join creates state and refreshes; an armor/offhand inventory
-  action refreshes immediately (equip/unequip never waits for the poll);
-  globalstep polls/blinks; leave clears HUD and state; death clears HUD and
-  schedules refresh; respawn refreshes again. States are keyed by player name
-  and fully independent.
+- There is no reliable Mineclonia armor-change callback for all equip paths
+  (right-click equip uses `mcl_armor.equip()` which sets inventory directly).
+  Use `core.register_on_player_inventory_action` for immediate inventory UI
+  moves and refresh on every globalstep for right-click equip / durability
+  loss. Never monkey-patch Mineclonia functions.
+- Lifecycle: join creates state and refreshes; armor/offhand inventory actions
+  refresh immediately; globalstep refreshes and blinks every step; leave clears
+  HUD and state; death clears HUD and schedules refresh; respawn refreshes
+  again. States are keyed by player name and fully independent.
 
 ## Configuration
 
@@ -104,7 +105,7 @@ scales are 0.25 (item) and 0.3125 (cell) after the 128x128 resize;
 `armor_hud_icon_scale=3.0` matches `mcl_offhand`.
 
 All other values live in the `VALUES` table at `src/settings.lua:3` and are
-**not** settings: `icon_spacing=4`, `poll_interval=0.5`.
+**not** settings: `icon_spacing=4`.
 Layout uses
 `icon_px = 16 * icon_scale` (32 px by default), `cell_px = icon_px / 0.8`
 (40 px by default, two thirds of the `mcl_offhand` cell size),

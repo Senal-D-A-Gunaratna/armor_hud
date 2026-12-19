@@ -202,6 +202,11 @@ local function equip(p, slot, itemname, wear, meta)
 	})
 end
 
+local function equip_direct(p, slot, itemname, wear, meta)
+	local index = mcl_armor.elements[slot].index
+	p.inv:set_stack("armor", index, Stack.new(itemname, meta, wear))
+end
+
 local function unequip(p, slot)
 	local index = mcl_armor.elements[slot].index
 	p.inv:set_stack("armor", index, Stack.new(""))
@@ -290,7 +295,6 @@ assert_eq(s.icon_scale, 2.0, "icon scale is a setting")
 assert_eq(s.blink_interval, 200, "blink fallback")
 assert_eq(s.critical_threshold, 10, "critical threshold fallback")
 assert_eq(s.icon_spacing, 4, "source-defined spacing")
-assert_eq(s.poll_interval, 0.5, "source-defined poll interval")
 settings_values.armor_hud_icon_scale = "10"
 s = dofile(MODPATH .. "/src/settings.lua").load()
 assert_eq(s.icon_scale, 4.0, "icon scale clamped")
@@ -423,6 +427,16 @@ assert_eq(p.hud[fill_id].text, "mcl_wear_bar.png^[colorize:#ff3300",
 	"Mineclonia orange wear color")
 assert_eq(p.hud[fill_id].scale.x, 7, "quarter fill width")
 print("ok durability and wear-bar gradient")
+
+-- Direct equip without inventory action (right-click equip path) is visible on
+-- the next globalstep, without waiting for a timed poll.
+local s = join("sam")
+advance(0.02)
+equip_direct(s, "head", "test:helmet_iron", 0)
+assert_eq(count_hud(s), 0, "direct equip is not shown before globalstep")
+advance(0.01)
+assert_eq(count_hud(s), 4, "direct equip shows on next globalstep")
+print("ok direct equip refresh")
 
 -- Critical blink.
 equip(p, "head", "test:helmet_diamond", 0)

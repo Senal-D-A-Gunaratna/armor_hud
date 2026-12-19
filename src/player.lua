@@ -7,7 +7,6 @@ local hud
 -- States are keyed by player name. Each state is completely independent so
 -- one player's equipment or blink phase can never affect another player.
 local states = {}
-local poll_elapsed = 0
 
 -- Geometry used by mcl_offhand: 60 px cell, 48 px item, 40x3 bar. Its bar
 -- center is 19 px below the cell center (slot offset -32, bar offset -13). The
@@ -216,12 +215,6 @@ local function schedule_refresh(player)
 end
 
 local function on_globalstep(dtime)
-	poll_elapsed = poll_elapsed + dtime
-	local do_poll = poll_elapsed >= settings.poll_interval
-	if do_poll then
-		poll_elapsed = poll_elapsed % settings.poll_interval
-	end
-
 	local now = core.get_gametime()
 
 	for name, state in pairs(states) do
@@ -229,11 +222,8 @@ local function on_globalstep(dtime)
 		if not player or not player:is_player() then
 			states[name] = nil
 		else
-			if state.dirty or do_poll then
-				state.dirty = false
-				refresh(player, state)
-			end
-
+			state.dirty = false
+			refresh(player, state)
 			update_blink(player, state, now)
 		end
 	end
