@@ -5,7 +5,7 @@ local VALUES = {
 }
 
 local DEFAULTS = {
-	icon_scale = 2.0,
+	icon_scale = 3.0,
 	blink_interval = 200,
 	critical_threshold = 10,
 }

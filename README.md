@@ -71,7 +71,7 @@ editable values in `src/settings.lua`, not by user settings.
 
 | Setting | Default | Description |
 |---|---:|---|
-| `armor_hud_icon_scale` | `2.0` | Scale of each icon and cell (`1.0`–`4.0`); `3.0` matches the `mcl_offhand` slot size. |
+| `armor_hud_icon_scale` | `3.0` | Scale of each icon and cell (`1.0`–`4.0`); the default matches the `mcl_offhand` slot size. |
 | `armor_hud_blink_interval` | `200` | Milliseconds between icon visibility flips (a full cycle is twice this). |
 | `armor_hud_critical_threshold` | `10` | Durability percentage at or below which the icon blinks (`0` disables blinking). |
 
@@ -149,8 +149,8 @@ Mineclonia release.
   values also requires restarting with the updated mod (and rebuilding the ZIP
   if you installed it from a release archive).
 - The HUD is server-side and uses image elements. It resizes the cell and item
-  textures to 128x128 like `mcl_offhand`; at the default scale it draws a 40 px
-  cell and 32 px item (HUD scales 0.3125 and 0.25) with a 27x2 bar.
+  textures to 128x128 like `mcl_offhand`; at the default scale it draws a 60 px
+  cell and 48 px item (HUD scales 0.46875 and 0.375) with a 40x3 bar.
 - The fixed position can place the HUD off-screen on very small screens; the mod
   does not measure the player's screen.
 - The blink phase restarts whenever a piece becomes critical, so it may not be
