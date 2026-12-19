@@ -13,7 +13,7 @@ local states = {}
 -- armor HUD mirrors that layout on the left, beside the offhand slot.
 local LEFT_CELL_PX = 60
 local LEFT_SLOT_X = -630
-local ARMOR_HUD_BOTTOM_GAP = 0
+local OFFHAND_CENTER_Y = -32
 local LEFT_SLOT_GAP = 4
 local LEFT_SHIFT_X = LEFT_CELL_PX + LEFT_SLOT_GAP
 local LEFT_TEXTURE_PX = 128
@@ -87,9 +87,9 @@ local function layout(offhand_visible)
 	if offhand_visible then
 		start_x = start_x - LEFT_SHIFT_X
 	end
-	local cell_y = -ARMOR_HUD_BOTTOM_GAP
-
 	local left_scale = cell_px / LEFT_CELL_PX
+	local cell_y = OFFHAND_CENTER_Y + cell_px / 2
+
 	local bar_width = math.max(1, math.floor(LEFT_BAR_W * left_scale + 0.5))
 	local bar_height = math.max(1, math.floor(LEFT_BAR_H * left_scale + 0.5))
 	local bar_center_from_cell_bottom = cell_px / 2 - LEFT_BAR_CENTER_DY * left_scale

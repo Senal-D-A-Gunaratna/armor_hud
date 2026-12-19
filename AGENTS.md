@@ -116,7 +116,8 @@ Layout uses
 `inset = (cell_px - icon_px)/2`,
 `step = cell_px + icon_spacing`, `bar_width = round(40 * cell_px/60)`,
 `bar_height = round(3 * cell_px/60)`, `bar_x = x + (cell_px - bar_width)/2`,
-`cell_y = -ARMOR_HUD_BOTTOM_GAP` (default 0, flush with the screen bottom),
+`cell_y = OFFHAND_CENTER_Y + cell_px/2` (`OFFHAND_CENTER_Y = -32`, matching the
+hotbar/offhand slot center; default cell bottom y=-2),
 `icon_y = cell_y - inset`,
 `bar_center_from_cell_bottom = cell_px/2 - 19 * cell_px/60`,
 `bar_y = cell_y - (bar_center_from_cell_bottom - bar_height/2)`. The bar
@@ -142,7 +143,7 @@ Edit `README.md` if this table changes.
   25`), because `player.lua` holds the same table reference.
 - Test pitfalls: the HUD is fixed on the left, with the first cell at
   x=-596 from screen center (or -660 while an offhand item is present) and cell
-  bottom y=0 (cell center y=-30); the default cell is 60 px with a 48 px item and a 40x3 bar;
+  bottom y=-2 (cell center y=-32); the default cell is 60 px with a 48 px item and a 40x3 bar;
   cell texture is `mcl_offhand_slot.png^[resize:128x128`, item textures get the
   same suffix, HUD scales are 0.46875/0.375; a one-piece HUD has 4 elements; the cell uses z=9 and the
   item/bar use z=10/11/12. Wear `59000` for critical (the rounded 10% boundary is
